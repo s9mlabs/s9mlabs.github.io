@@ -96,7 +96,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Hero: large serif title, muted second line */
 
-.hero { padding: 9rem 0 5rem; }
+.hero { padding: 9rem 0 5rem; text-align: center; }
 
 .hero h1 {
   font-family: var(--serif);
@@ -109,6 +109,13 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero h1 span { display: block; color: var(--soft); }
+
+.hero h1 .tag {
+  font-family: var(--mark);
+  font-size: 0.42em;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
 
 .hero h1 .name {
   font-family: var(--mark);
@@ -267,7 +274,6 @@ a { color: inherit; text-decoration: none; }
 .prose a.cta:hover { border-color: var(--ink); }
 
 /* Home: the manifesto sits in a centered column */
-.home .hero { text-align: center; }
 .home .prose { margin: 0 auto; }
 .home .more { justify-content: center; }
 
