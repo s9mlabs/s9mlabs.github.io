@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<meta name="theme-color" content="#000000">
 <title>Research · s9m Labs</title>
 <meta name="description" content="Research and papers from s9m Labs: brain-derived computing.">
 <meta property="og:title" content="Research · s9m Labs">
@@ -14,15 +16,15 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..400&family=Mona+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
 
 <header class="site-head">
-  <a class="wordmark" href="/">s9m Labs</a>
-  <nav><a href="/">Manifesto</a><a href="/research" aria-current="page">Research</a><a href="/team">Team</a></nav>
+  <a class="wordmark" href="/" aria-label="s9m Labs">s9m LABS</a>
+  <nav><a href="/">Manifesto</a><a href="/research" aria-current="page">Research</a><a href="/team">Team</a><button class="theme" type="button" aria-label="Switch color theme">Light</button></nav>
 </header>
 
 <main>
@@ -45,46 +47,86 @@
 </section>
 
 <section class="section">
-  <h2>Principles</h2>
+  <h2>How we test</h2>
   <ul class="rows">
     <li>
-      <h3>AI made software better. It did not make machines better.</h3>
-      <p>Today&rsquo;s AI is designed at the top of the computing stack and fitted to hardware afterward. Its models learn once, in a data center. They lose old skills when they learn new ones. They spend most of their energy moving data.</p>
+      <h3>Every build names its source.</h3>
+      <p>Each experiment states the brain finding it draws on. A design counts as brain-derived only when it comes from measurements of real circuits.</p>
     </li>
     <li>
-      <h3>The field is scaling a sketch from 1943.</h3>
-      <p>Modern AI grew from the point neuron of 1943 and from Turing&rsquo;s imitation game of 1950. Current models still play that game. They imitate behavior from data, and each year they need more data, more chips and more power for smaller gains. The architecture is wrong.</p>
+      <h3>Every claim gets a knockout.</h3>
+      <p>We remove the measured part and run the test again. If the gain does not disappear, the part did not do the work, and we say so.</p>
     </li>
     <li>
-      <h3>The brain already solved this.</h3>
-      <p>An animal brain perceives, learns from one exposure, keeps its old skills and runs on about 20 watts. These abilities come from how it organizes information, and that organization can be measured.</p>
+      <h3>Predictions are locked before the run.</h3>
+      <p>Held-out data, scoring code and pass thresholds are frozen in a SHA-256 manifest and timestamped on the Open Science Framework before any result is seen.</p>
     </li>
     <li>
-      <h3>We start at electricity.</h3>
-      <p>Electricity is the lowest layer of the computing stack, and the one layer that brains and chips share. In a chip, electrons carry the charge. In a neuron, ions do. We measure how real nervous systems compute and state each principle in electrical terms. A wiring map shows the roads. We predict the traffic.</p>
+      <h3>Every build meets its strongest opponent.</h3>
+      <p>Each experiment runs against four comparators: a hand-built version, a copy with every measured value learned from scratch, the strongest method the field ships, and replay at equal stored bytes. Compute and memory are matched.</p>
     </li>
     <li>
-      <h3>We emulate. We do not imitate.</h3>
-      <p>Imitation learns behavior from examples of that behavior. Emulation reproduces how a circuit processes information. We do not need to know how the brain thinks. We need to make what it does computable.</p>
+      <h3>Energy is a result.</h3>
+      <p>We report energy at a stated boundary, such as the power rail or the whole board: joules per token, per frame, per action and per memory write.</p>
     </li>
     <li>
-      <h3>The model and the chip are one system.</h3>
-      <p>In a brain, the model and the hardware are the same tissue. We design each model together with its chip, from one architecture. Our models start with measured structure, so they need no large-scale pre-training. They learn while they are used.</p>
-    </li>
-    <li>
-      <h3>A machine that learns from you should answer to you.</h3>
-      <p>A model that runs on your own device and learns from you should be aligned to you, and your data should stay with you. On-device models come first. Then everywhere a machine has to think, from the watch on your wrist to the power grid.</p>
-    </li>
-    <li>
-      <h3>We publish what we find.</h3>
-      <p>We release our results and datasheets, whether they pass or fail. Our charter commits us to advance the scientific knowledge available to researchers, engineers and the public about how biological systems organize information and use energy.</p>
+      <h3>A failed build is a finding.</h3>
+      <p>Each build tests the brain theory it came from. A loss narrows the claim in a known way and points to the next measurement.</p>
     </li>
   </ul>
+</section>
+
+<section class="section">
+  <h2>What we study</h2>
+  <ul class="rows">
+    <li>
+      <h3>Electrical signals first, chemical signals next.</h3>
+      <p>Electrical activity is the fast code: spike timing, learning rules and timescales. Chemical signals decide when and where learning is allowed. Wiring maps, imaging, molecular data, behavior and perturbation support both.</p>
+    </li>
+    <li>
+      <h3>The fly first, mammals through partners.</h3>
+      <p>Our own animal work starts with the fruit fly, whose whole wiring map is public and whose learning circuits are among the best recorded. Mammal recordings come through university partners.</p>
+    </li>
+    <li>
+      <h3>Public data first, new recordings next.</h3>
+      <p>Public data covers wiring and imaging well, and chemical signals poorly. Where the values a build needs have never been recorded, we record them.</p>
+    </li>
+    <li>
+      <h3>Ten capabilities, each tied to a circuit.</h3>
+      <p>Perception, sensorimotor control, navigation, decision, attention, one-shot and continual learning, consolidation, prediction, internal state, and sleep and replay. Each one gets a measurable definition, its best-mapped circuit and a draft datasheet.</p>
+    </li>
+    <li>
+      <h3>Animals and machines on the same task.</h3>
+      <p>Where a task allows it, we measure animals on the tasks our machines are scored on, so the two can be compared directly.</p>
+    </li>
+    <li>
+      <h3>Datasheets, not only papers.</h3>
+      <p>Most neuroscience papers do not report the values a builder must set. We write them down: write windows, replay rules, error delays and active fractions.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>What we release</h2>
+  <ul class="rows">
+    <li>
+      <h3>Results, pass or fail.</h3>
+      <p>We file patents on each result first, then release the results and datasheets openly, whether they pass or fail. Recordings are stored in the Neurodata Without Borders format so they can be shared on the DANDI archive. Dusk, our circuit-prediction program, stays proprietary.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="section" id="charter">
+  <h2>Charter</h2>
+  <div>
+    <p class="charter">s9m Labs is a Delaware public benefit corporation. Its purpose is &ldquo;to advance the scientific knowledge available to researchers, engineers and the public about how biological systems organize information and use energy, by conducting that research, making it openly available, and applying it to build safer and more capable intelligent systems.&rdquo;</p>
+    <p class="source">Certificate of Incorporation of s9m Labs, PBC, Article III. Filed in Delaware on 4 November 2026.</p>
+  </div>
 </section>
 </main>
 
 <footer class="site-foot">
-  <a class="mark" href="/" aria-label="s9m Labs"></a>
+  <a class="lockup" href="/" aria-label="s9m Labs"><span class="mark"></span><span class="rule"></span><span class="wordmark">s9m LABS</span></a>
   <div class="foot-line">
     <span>s9m Labs PBC · Austin, Texas</span>
     <span class="foot-links"><a href="mailto:team@s9mlabs.com">team@s9mlabs.com</a><a href="https://cal.com/s9mlabs">Book a call</a></span>
@@ -92,5 +134,17 @@
 </footer>
 
 </div>
+<script>
+(function () {
+  var root = document.documentElement, b = document.querySelector(".theme");
+  function label() { b.textContent = root.dataset.theme === "light" ? "Black" : "Light"; }
+  label();
+  b.addEventListener("click", function () {
+    if (root.dataset.theme === "light") { delete root.dataset.theme; try { localStorage.setItem("theme", "dark"); } catch (e) {} }
+    else { root.dataset.theme = "light"; try { localStorage.setItem("theme", "light"); } catch (e) {} }
+    label();
+  });
+})();
+</script>
 </body>
 </html>

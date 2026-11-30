@@ -1,23 +1,24 @@
-/* s9m Labs */
+/* s9m Labs. Black by default; light on request. */
 
 :root {
+  --paper: #000;
+  --ink: #e9e7e2;
+  --soft: #85827b;
+  --line: #1e1e1d;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Mona Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --mark: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --wide: 76rem;
+  --text: 40rem;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
   --paper: #f4f2ec;
   --ink: #1b1a17;
   --soft: #8a877e;
   --line: #dedbd2;
-  --serif: "Source Serif 4", Georgia, serif;
-  --sans: "Mona Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --wide: 76rem;
-  --text: 40rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #131311;
-    --ink: #ebe8e1;
-    --soft: #8d8a82;
-    --line: #2a2926;
-  }
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -51,14 +52,28 @@ a { color: inherit; text-decoration: none; }
   padding: 1.6rem 0;
 }
 
+/* The lab's name, set like the logo: Inter, light, widely spaced */
 .wordmark {
-  font-family: var(--sans);
-  font-weight: 600;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
+  font-family: var(--mark);
+  font-weight: 350;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  white-space: nowrap;
 }
 
-.site-head nav { display: flex; gap: 2rem; font-size: 0.95rem; }
+.site-head nav { display: flex; align-items: center; gap: 2rem; font-size: 0.95rem; }
+
+.theme {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--soft);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  cursor: pointer;
+}
+.theme:hover { color: var(--ink); border-color: var(--soft); }
 .site-head nav a { color: var(--soft); transition: color 0.15s; }
 .site-head nav a:hover,
 .site-head nav a[aria-current="page"] { color: var(--ink); }
@@ -78,6 +93,15 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero h1 span { display: block; color: var(--soft); }
+
+.hero h1 .name {
+  font-family: var(--mark);
+  font-weight: 300;
+  font-size: 0.78em;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+  margin-bottom: 0.35em;
+}
 
 /* Prose (manifesto) */
 
@@ -188,6 +212,17 @@ a { color: inherit; text-decoration: none; }
   padding: 0 0 2.5rem;
 }
 
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  margin-bottom: 2.5rem;
+}
+
+.lockup .rule { width: 1px; height: 4.2rem; background: var(--line); }
+
+.lockup .wordmark { font-size: 1.6rem; font-weight: 300; }
+
 .mark {
   display: block;
   width: 3.9rem;
@@ -195,7 +230,6 @@ a { color: inherit; text-decoration: none; }
   background: var(--ink);
   -webkit-mask: url(logo.png) center / contain no-repeat;
   mask: url(logo.png) center / contain no-repeat;
-  margin-bottom: 2.5rem;
 }
 
 .foot-line {
@@ -227,3 +261,15 @@ a { color: inherit; text-decoration: none; }
 .rows > li.paper { grid-template-columns: 1fr; gap: 1rem; }
 .rows > li.paper h3 { font-size: 1.8rem; max-width: 34rem; }
 .rows > li.paper > div { max-width: 34rem; }
+
+/* Charter */
+
+.charter {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  line-height: 1.55;
+  margin: 0 0 1rem;
+  max-width: var(--text);
+}
+
+.source { color: var(--soft); font-size: 0.9rem; }

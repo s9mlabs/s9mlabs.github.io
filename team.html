@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<meta name="theme-color" content="#000000">
 <title>Team · s9m Labs</title>
 <meta name="description" content="The people building s9m Labs.">
 <meta property="og:title" content="Team · s9m Labs">
@@ -14,15 +16,15 @@
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..400&family=Mona+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
 
 <header class="site-head">
-  <a class="wordmark" href="/">s9m Labs</a>
-  <nav><a href="/">Manifesto</a><a href="/research">Research</a><a href="/team" aria-current="page">Team</a></nav>
+  <a class="wordmark" href="/" aria-label="s9m Labs">s9m LABS</a>
+  <nav><a href="/">Manifesto</a><a href="/research">Research</a><a href="/team" aria-current="page">Team</a><button class="theme" type="button" aria-label="Switch color theme">Light</button></nav>
 </header>
 
 <main>
@@ -87,7 +89,7 @@
 </main>
 
 <footer class="site-foot">
-  <a class="mark" href="/" aria-label="s9m Labs"></a>
+  <a class="lockup" href="/" aria-label="s9m Labs"><span class="mark"></span><span class="rule"></span><span class="wordmark">s9m LABS</span></a>
   <div class="foot-line">
     <span>s9m Labs PBC · Austin, Texas</span>
     <span class="foot-links"><a href="mailto:team@s9mlabs.com">team@s9mlabs.com</a><a href="https://cal.com/s9mlabs">Book a call</a></span>
@@ -95,5 +97,17 @@
 </footer>
 
 </div>
+<script>
+(function () {
+  var root = document.documentElement, b = document.querySelector(".theme");
+  function label() { b.textContent = root.dataset.theme === "light" ? "Black" : "Light"; }
+  label();
+  b.addEventListener("click", function () {
+    if (root.dataset.theme === "light") { delete root.dataset.theme; try { localStorage.setItem("theme", "dark"); } catch (e) {} }
+    else { root.dataset.theme = "light"; try { localStorage.setItem("theme", "light"); } catch (e) {} }
+    label();
+  });
+})();
+</script>
 </body>
 </html>
