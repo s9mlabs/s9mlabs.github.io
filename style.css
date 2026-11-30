@@ -14,10 +14,10 @@
 }
 
 :root[data-theme="light"] {
-  --paper: #f4f2ec;
+  --paper: #ece8df;
   --ink: #1b1a17;
   --soft: #8a877e;
-  --line: #dedbd2;
+  --line: #d6d1c6;
   color-scheme: light;
 }
 
