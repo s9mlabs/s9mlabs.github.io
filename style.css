@@ -1,0 +1,174 @@
+/* s9m Labs. One column, one typeface, no decoration. */
+
+:root {
+  --bg: #f6f5f1;
+  --ink: #161614;
+  --muted: #6b6a64;
+  --rule: #d9d7cf;
+  --measure: 34rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121211;
+    --ink: #e9e7e1;
+    --muted: #8f8d86;
+    --rule: #2c2b28;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  font-optical-sizing: auto;
+}
+
+body {
+  margin: 0;
+  padding: 0 1.5rem;
+}
+
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 4.5rem 0 3rem;
+}
+
+/* Header */
+
+.site-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 6rem;
+}
+
+.wordmark {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+nav { display: flex; gap: 1.25rem; }
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] { color: var(--ink); }
+
+/* Type */
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin: 0 0 2.5rem;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 3rem 0 0.5rem;
+}
+
+p { margin: 0 0 1.1rem; }
+
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+.lede { font-size: 1.15rem; }
+
+.muted { color: var(--muted); }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 3.5rem 0;
+}
+
+/* Manifesto */
+
+.theses { counter-reset: thesis; list-style: none; padding: 0; margin: 0; }
+
+.theses > li {
+  counter-increment: thesis;
+  position: relative;
+  margin: 0 0 2.75rem;
+}
+
+.theses > li::before {
+  content: counter(thesis);
+  position: absolute;
+  left: -2.25rem;
+  top: 0.05rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+.theses h2 { margin-top: 0; }
+
+.programs { list-style: none; padding: 0; margin: 1.25rem 0 0; }
+.programs li { margin: 0 0 0.6rem; }
+.programs b { font-weight: 600; }
+
+blockquote {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--rule);
+}
+
+/* Papers and team lists */
+
+.entries { list-style: none; padding: 0; margin: 0; }
+
+.entries > li {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.entries > li:last-child { border-bottom: 1px solid var(--rule); }
+
+.entry-title { font-weight: 600; margin: 0; }
+.entry-meta { color: var(--muted); margin: 0.15rem 0 0.6rem; font-size: 0.9rem; }
+.entry-links { font-size: 0.9rem; margin: 0; }
+.entry-links a + a { margin-left: 1rem; }
+
+/* Footer */
+
+.site-foot {
+  margin-top: 7rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.site-foot a { color: var(--muted); }
+
+@media (max-width: 40rem) {
+  html { font-size: 17px; }
+  .page { padding-top: 2.5rem; }
+  .site-head { margin-bottom: 3.5rem; }
+  h1 { font-size: 1.65rem; }
+  .theses > li::before { position: static; display: block; margin-bottom: 0.25rem; }
+}
+
+.signoff { margin-top: 3.5rem; font-size: 0.9rem; }
