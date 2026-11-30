@@ -262,3 +262,6 @@ a { color: inherit; text-decoration: none; }
 .rows > li.paper h3 { font-size: 1.8rem; max-width: 34rem; }
 .rows > li.paper > div { max-width: 34rem; }
 
+
+.prose a.cta { border-bottom: 1px solid var(--soft); }
+.prose a.cta:hover { border-color: var(--ink); }
