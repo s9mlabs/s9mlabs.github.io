@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<script>try{var d=document.documentElement;if(localStorage.getItem("theme")==="light")d.dataset.theme="light";if(!localStorage.getItem("s9m-intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro-on")}catch(e){}</script>
 <meta name="theme-color" content="#000000">
 <title>s9m Labs</title>
 <meta name="description" content="Every machine that thinks will run on an architecture. Whoever owns the right one owns a trillion-dollar market. s9m Labs is the intelligent machines company.">
@@ -70,5 +70,6 @@
   });
 })();
 </script>
+<script src="intro.js"></script>
 </body>
 </html>
