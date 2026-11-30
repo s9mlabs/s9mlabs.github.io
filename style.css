@@ -7,7 +7,7 @@
   --line: #1e1e1d;
   --serif: "Source Serif 4", Georgia, serif;
   --sans: "Mona Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --mark: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mark: "Michroma", "Helvetica Neue", Arial, sans-serif;
   --wide: 76rem;
   --text: 40rem;
   color-scheme: dark;
@@ -52,13 +52,29 @@ a { color: inherit; text-decoration: none; }
   padding: 1.6rem 0;
 }
 
-/* The lab's name, set like the logo: Inter, light, widely spaced */
+/* Logo lockup: the mark, then the name in the logo's typeface (Michroma) */
+.lockup {
+  --f: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--f) * 1.12);
+  font-size: var(--f);
+}
+
+.lockup .mark {
+  width: calc(var(--f) * 1.41);
+  height: calc(var(--f) * 1.7);
+  background: var(--ink);
+  -webkit-mask: url(logo.png) center / contain no-repeat;
+  mask: url(logo.png) center / contain no-repeat;
+}
+
 .wordmark {
   font-family: var(--mark);
-  font-weight: 350;
-  font-size: 1rem;
-  letter-spacing: 0.3em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   white-space: nowrap;
+  line-height: 1;
 }
 
 .site-head nav { display: flex; align-items: center; gap: 2rem; font-size: 0.95rem; }
@@ -82,6 +98,8 @@ a { color: inherit; text-decoration: none; }
 
 .hero { padding: 9rem 0 5rem; }
 
+.eyebrow { color: var(--soft); font-size: 0.95rem; margin: 0 0 1.25rem; }
+
 .hero h1 {
   font-family: var(--serif);
   font-optical-sizing: auto;
@@ -94,14 +112,6 @@ a { color: inherit; text-decoration: none; }
 
 .hero h1 span { display: block; color: var(--soft); }
 
-.hero h1 .name {
-  font-family: var(--mark);
-  font-weight: 300;
-  font-size: 0.78em;
-  letter-spacing: 0.22em;
-  color: var(--ink);
-  margin-bottom: 0.35em;
-}
 
 /* Prose (manifesto) */
 
@@ -212,25 +222,9 @@ a { color: inherit; text-decoration: none; }
   padding: 0 0 2.5rem;
 }
 
-.lockup {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.6rem;
-  margin-bottom: 2.5rem;
-}
+.site-foot .lockup { --f: 1.5rem; margin-bottom: 1rem; }
 
-.lockup .rule { width: 1px; height: 4.2rem; background: var(--line); }
-
-.lockup .wordmark { font-size: 1.6rem; font-weight: 300; }
-
-.mark {
-  display: block;
-  width: 3.9rem;
-  height: 4.7rem;
-  background: var(--ink);
-  -webkit-mask: url(logo.png) center / contain no-repeat;
-  mask: url(logo.png) center / contain no-repeat;
-}
+.tagline { color: var(--soft); font-size: 0.95rem; margin: 0 0 3rem; }
 
 .foot-line {
   border-top: 1px solid var(--line);
