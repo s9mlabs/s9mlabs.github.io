@@ -265,3 +265,8 @@ a { color: inherit; text-decoration: none; }
 
 .prose a.cta { border-bottom: 1px solid var(--soft); }
 .prose a.cta:hover { border-color: var(--ink); }
+
+/* Home: the manifesto sits in a centered column */
+.home .hero { text-align: center; }
+.home .prose { margin: 0 auto; }
+.home .more { justify-content: center; }
