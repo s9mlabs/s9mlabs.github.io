@@ -83,19 +83,18 @@ jobs:
           <style>
             html, body { margin: 0; background: #03070e; }
             .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #03070e; color: #eef3fb; font-family: 'Mona Sans', sans-serif; }
-            .og img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 45%; filter: brightness(1) contrast(1.05); }
+            .og img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 45%; filter: hue-rotate(20deg) brightness(1) contrast(1.05); }
             .og .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,7,14,0.25) 0%, rgba(3,7,14,0.05) 35%, rgba(3,7,14,0.55) 70%, rgba(3,7,14,0.95) 100%), radial-gradient(ellipse 110% 100% at center, transparent 30%, #03070e 100%); }
             .brand { position: absolute; left: 56px; top: 48px; display: flex; align-items: center; gap: 14px; font-family: 'Michroma', sans-serif; font-size: 15px; letter-spacing: 0.08em; color: #fff; }
             .brand i { display: inline-block; width: 24px; height: 29px; background: #fff; -webkit-mask: url(logo.png) center / contain no-repeat; mask: url(logo.png) center / contain no-repeat; }
             .copy { position: absolute; left: 56px; right: 56px; bottom: 56px; }
-            h1 { margin: 0; font-family: 'Mona Sans', sans-serif; font-weight: 300; font-stretch: 112.5%; font-size: 112px; line-height: 0.98; letter-spacing: -0.05em; }
+            h1 { margin: 0; font-family: 'Mona Sans', sans-serif; font-weight: 300; font-stretch: 112.5%; font-size: 88px; line-height: 1; letter-spacing: -0.04em; }
+            h1 b { font-weight: 600; }
             .spike { position: relative; display: inline-block; }
             .spike svg { position: absolute; left: 0; top: 100%; margin-top: -0.035em; overflow: visible; }
             .spike path { fill: none; stroke: #4ccbff; stroke-width: 1.8px; stroke-linejoin: round; stroke-linecap: round; }
             .spike circle { fill: #9fe4ff; filter: drop-shadow(0 0 6px rgba(159, 228, 255, 0.9)); }
-            .sub { margin-top: 46px; font-weight: 400; font-size: 23px; line-height: 1.4; max-width: 760px; color: rgba(238, 243, 251, 0.8); }
-            .sub em { font-style: normal; color: #eef3fb; }
-            .micro { margin-top: 18px; font-family: 'Michroma', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #4ccbff; }
+            .micro { margin-top: 46px; font-family: 'Michroma', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #4ccbff; }
           </style>
           </head>
           <body>
@@ -104,8 +103,7 @@ jobs:
             <div class="veil"></div>
             <div class="brand"><i></i><span>s9m LABS</span></div>
             <div class="copy">
-              <h1>Intelligence,<br><span class="spike" id="spike">computable</span>.</h1>
-              <div class="sub">Making <em>intelligence</em> computable and building <em>intelligent</em> machines.</div>
+              <h1>The<br><b>anthroprocessing</b><br><span class="spike" id="spike">company</span>.</h1>
               <div class="micro">s9m Labs PBC · Austin, TX</div>
             </div>
           </div>
@@ -131,7 +129,7 @@ jobs:
             if (!logo) throw new Error('logo missing');
             await p.evaluate(() => document.fonts.ready);
             await p.waitForSelector('body[data-ready="1"]', { timeout: 30000 });
-            const ok = await p.evaluate(() => document.fonts.check('300 112px "Mona Sans"') && document.fonts.check('15px "Michroma"'));
+            const ok = await p.evaluate(() => document.fonts.check('300 88px "Mona Sans"') && document.fonts.check('600 88px "Mona Sans"') && document.fonts.check('15px "Michroma"'));
             if (!ok) throw new Error('fonts did not load');
             await p.waitForTimeout(400);
             await p.locator('.og').screenshot({ path: 'og.jpg', type: 'jpeg', quality: 86 });
